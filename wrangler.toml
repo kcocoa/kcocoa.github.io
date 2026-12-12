@@ -1,0 +1,8 @@
+name = "kcocoa-github-io"
+compatibility_date = "2026-12-12"
+
+[build]
+command = "bash ./build.sh"
+
+[assets]
+directory = "./public"
