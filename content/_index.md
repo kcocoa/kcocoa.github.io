@@ -14,4 +14,5 @@ recent_more_text = "more »"
 date_format = "%b %-d, %Y"
 +++
 
-Hi, I'm KCocoa.
+Hi, I'm KCocoa.  
+你好呀～

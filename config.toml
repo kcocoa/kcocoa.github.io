@@ -25,6 +25,7 @@ external_links_no_follow = true
 external_links_no_referrer = true
 smart_punctuation = false
 github_alerts = true
+bottom_footnotes = true
 
 [markdown.highlighting]
 style = "class"
@@ -34,7 +35,7 @@ dark_theme = "github-dark"
 [slugify]
 paths = "on"
 taxonomies = "on"
-anchors = "on"
+anchors = "safe"
 
 #=========================================================================================
 
