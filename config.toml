@@ -40,15 +40,25 @@ anchors = "on"
 
 [extra]
 
-sections = [
-  { name = "posts", path = "/posts", is_external = false },
-  # { name = "tags", path = "/tags", is_external = false },
-  # { name = "github", path = "https://github.com/<your-username>", is_external = true },
+nav = [
+  { name = "posts", path = "/posts" },
+  # { name = "tags", path = "/tags" },
+  # { name = "github", path = "https://github.com/<your-username>" },
+]
+
+# Your info on the home page, if you don't want to display handle/bio/avatar, simply comment out that line
+name = "KCocoa"
+handle = "kcocoa"
+bio = "学生、Archer"
+avatar = "img/avatar.jpg"
+links = [
+    { name = "GitHub", icon = "github", url = "https://github.com/kcocoa" },
+    { name = "Mastodon", icon = "mastodon", url = "https://mastodon.social/<your-username>", rel_me = true },
 ]
 blog_section_path = "/posts"
 
 back_link_text = "Back" # Text of the back button
-force_theme = false # false | "light" | "dark"
+color_scheme = "auto" # "auto" | "light" | "dark"
 
 footer_copyright = "© 2026- kcocoa"
 footer_credits = true # Whether to show "Built with zola and serene" in footer
