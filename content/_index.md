@@ -2,7 +2,7 @@
 template = 'home.html'
 
 [extra]
-lang = 'en'
+lang = 'zh'
 
 # Show footer in home page
 footer = false

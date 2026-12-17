@@ -1,4 +1,4 @@
-# serene v5.6.3
+# serene
 #
 # - docs: https://github.com/isunjn/serene/blob/latest/USAGE.md
 # - check for updates: https://github.com/isunjn/serene/releases
@@ -43,18 +43,17 @@ anchors = "safe"
 
 nav = [
   { name = "posts", path = "/posts" },
-  # { name = "tags", path = "/tags" },
-  # { name = "github", path = "https://github.com/<your-username>" },
+  { name = "tags", path = "/tags" },
+  # { name = "github", path = "https://github.com/kcocoa" },
 ]
 
 # Your info on the home page, if you don't want to display handle/bio/avatar, simply comment out that line
 name = "KCocoa"
 handle = "kcocoa"
-bio = "学生、Archer"
+bio = "折腾就是乐趣～"
 avatar = "img/avatar.jpg"
 links = [
-    { name = "GitHub", icon = "github", url = "https://github.com/kcocoa" },
-    { name = "Mastodon", icon = "mastodon", url = "https://mastodon.social/<your-username>", rel_me = true },
+    { name = "GitHub", icon = "github", url = "https://github.com/kcocoa" }
 ]
 blog_section_path = "/posts"
 
