@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://kcocoa.github.io/</loc>
+    </url>
+    <url>
+        <loc>https://kcocoa.github.io/categories/</loc>
+    </url>
+    <url>
+        <loc>https://kcocoa.github.io/categories/android/</loc>
+    </url>
+    <url>
+        <loc>https://kcocoa.github.io/posts/</loc>
+    </url>
+    <url>
+        <loc>https://kcocoa.github.io/posts/marble-leaudio/</loc>
+        <lastmod>2026-10-20</lastmod>
+    </url>
+    <url>
+        <loc>https://kcocoa.github.io/tags/</loc>
+    </url>
+    <url>
+        <loc>https://kcocoa.github.io/tags/android/</loc>
+    </url>
+    <url>
+        <loc>https://kcocoa.github.io/tags/bluetooth/</loc>
+    </url>
+    <url>
+        <loc>https://kcocoa.github.io/tags/kernelsu/</loc>
+    </url>
+    <url>
+        <loc>https://kcocoa.github.io/tags/leaudio/</loc>
+    </url>
+    <url>
+        <loc>https://kcocoa.github.io/tags/qualcomm/</loc>
+    </url>
+</urlset>

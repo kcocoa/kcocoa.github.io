@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh">
+    <title>KCocoa&#39;s Blog</title>
+    <subtitle>Ciallo ~</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://kcocoa.github.io/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://kcocoa.github.io"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-10-20T00:00:00+00:00</updated>
+    <id>https://kcocoa.github.io/atom.xml</id>
+    <entry xml:lang="zh">
+        <title>红米 Note 12 Turbo/POCO F5 如何支持 LE Audio</title>
+        <published>2026-10-20T00:00:00+00:00</published>
+        <updated>2026-10-20T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://kcocoa.github.io/posts/marble-leaudio/"/>
+        <id>https://kcocoa.github.io/posts/marble-leaudio/</id>
+        
+        <summary type="html">&lt;p&gt;红米的 &lt;a rel=&quot;noopener nofollow noreferrer external&quot; target=&quot;_blank&quot; href=&quot;https://www.gsmarena.com/xiaomi_redmi_note_12_turbo-12181.php&quot;&gt;Redmi Note 12 Turbo / Xiaomi POCO F5&lt;/a&gt; 是23年发布的搭载高通骁龙 7+gen2 的手机，商品页是不支持 LE Audio 的，不过手机硬件上似乎具备相关能力。&lt;br /&gt;
+最近到了妄想天使的耳机，支持使用 LC3 编码。哪个&lt;a rel=&quot;noopener nofollow noreferrer external&quot; target=&quot;_blank&quot; href=&quot;https://en.wikipedia.org/wiki/Little_Boy&quot;&gt;男孩&lt;/a&gt;不想尝试一些新奇的玩意儿呢？让我们试试LEAudio吧。&lt;/p&gt;</summary>
+        
+    </entry>
+</feed>

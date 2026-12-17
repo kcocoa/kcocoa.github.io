@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+
+<html lang="zh">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  
+    
+  <meta name="description" content="红米的 Redmi Note 12 Turbo / Xiaomi POCO F5 是23年发布的搭载高通骁龙 7+gen2 的手机，商品页是不支持 LE Audio 的，不过手机硬件上似乎具备相关能力。
+最近到了妄想天使的耳机，支持使用 LC3 编码。哪个男孩不想尝试一些新奇的玩意儿呢？让我们试试LEAudio吧。">
+<link rel="canonical" href="https://kcocoa.github.io/posts/marble-leaudio/">
+<meta property="og:site_name" content="KCocoa&#39;s Blog">
+<meta property="og:type" content="article">
+<meta property="og:title" content="红米 Note 12 Turbo/POCO F5 如何支持 LE Audio">
+<meta property="og:description" content="红米的 Redmi Note 12 Turbo / Xiaomi POCO F5 是23年发布的搭载高通骁龙 7+gen2 的手机，商品页是不支持 LE Audio 的，不过手机硬件上似乎具备相关能力。
+最近到了妄想天使的耳机，支持使用 LC3 编码。哪个男孩不想尝试一些新奇的玩意儿呢？让我们试试LEAudio吧。">
+<meta property="og:url" content="https://kcocoa.github.io/posts/marble-leaudio/">
+<meta property="og:locale" content="zh">
+
+
+<meta property="article:published_time" content="2026-10-20">
+
+<meta property="article:tag" content="android">
+<meta property="article:tag" content="leaudio">
+<meta property="article:tag" content="bluetooth">
+<meta property="article:tag" content="qualcomm">
+<meta property="article:tag" content="kernelsu">
+
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="红米 Note 12 Turbo/POCO F5 如何支持 LE Audio">
+<meta name="twitter:description" content="红米的 Redmi Note 12 Turbo / Xiaomi POCO F5 是23年发布的搭载高通骁龙 7+gen2 的手机，商品页是不支持 LE Audio 的，不过手机硬件上似乎具备相关能力。
+最近到了妄想天使的耳机，支持使用 LC3 编码。哪个男孩不想尝试一些新奇的玩意儿呢？让我们试试LEAudio吧。">
+
+
+
+  <title>红米 Note 12 Turbo/POCO F5 如何支持 LE Audio</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="https://kcocoa.github.io/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://kcocoa.github.io/img/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://kcocoa.github.io/img/apple-touch-icon.png">
+  
+  <style>
+
+  /* light mode colors */
+  body {
+    --primary-color: #5871a2;
+    --primary-pale-color: #5871a233;
+    --primary-decoration-color: #5871a210;
+    --bg-color: #ffffff;
+    --text-color: #2f3030;
+    --text-pale-color: #767676;
+    --text-decoration-color: #a9a9a9;
+    --highlight-mark-color: #5f75b020;
+
+    --callout-note-color: #5871a2;
+    --callout-tip-color: #268556;
+    --callout-important-color: #885fc9;
+    --callout-warning-color: #ab6632;
+    --callout-caution-color: #c64e4e;
+  }
+
+  /* dark mode colors */
+  body.dark {
+    --primary-color: #6f8fd1;
+    --primary-pale-color: #6f8fd166;
+    --primary-decoration-color: #6f8fd112;
+    --bg-color: #1c1c1c;
+    --text-color: #c1c1c1;
+    --text-pale-color: #848484;
+    --text-decoration-color: #5f5f5f;
+    --highlight-mark-color: #8296cb3b;
+
+    --callout-note-color: #6f8fd1;
+    --callout-tip-color: #47976f;
+    --callout-important-color: #9776cd;
+    --callout-warning-color: #ad7a52;
+    --callout-caution-color: #d06161;
+  }
+
+  /* typography */
+  body {
+    --main-font: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --code-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    --homepage-max-width: 768px;
+    --main-max-width: 768px;
+    --avatar-size: 60px;
+    --font-size: 16px;
+    --line-height: 1.75;
+    --img-border-radius: 0px;
+    --detail-border-radius: 0px;
+    --dark-mode-img-brightness: 0.75;
+    --dark-mode-chart-brightness: 0.75;
+    --inline-code-border-radius: 2px;
+    --inline-code-bg-color: var(--primary-decoration-color);
+    --block-code-border-radius: 0px;
+    --block-code-border-color: var(--primary-color);
+    --detail-border-color: var(--primary-color);
+  }
+
+  /* theme-specific images: ![](x-light.svg#light) / ![](x.svg#dark) */
+  body.dark img[src$="#light"],
+  body:not(.dark) img[src$="#dark"] {
+    display: none;
+  }
+
+</style>
+
+  <link rel="stylesheet" href="https://kcocoa.github.io/main.css">
+  
+
+<link id="hl" rel="stylesheet" type="text/css" href="/giallo-light.css" />
+
+
+
+
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+
+</head>
+
+<body class="post">
+  
+  <script>
+    const theme = sessionStorage.getItem('theme');
+    const match = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if ((theme && theme == 'dark') || (!theme && match)) {
+      document.body.classList.add('dark');
+      const hl = document.querySelector('link#hl');
+      if (hl) hl.href = 'https://kcocoa.github.io/giallo-dark.css';
+    }
+  </script>
+  
+  
+<div id="wrapper">
+  <div id="blank"></div>
+  <aside>
+    
+    
+    <nav>
+      <ul>
+        
+        <li>
+          <a class="h2" href="#成果展示">成果展示</a>
+          
+        </li>
+        
+        <li>
+          <a class="h2" href="#简单介绍">简单介绍</a>
+          
+          <ul>
+            
+            <li>
+              <a class="h3" href="#什么是蓝牙低功耗音频（LE_Audio）？">什么是蓝牙低功耗音频（LE Audio）？</a>
+            </li>
+            
+            <li>
+              <a class="h3" href="#为什么需要_LE_Audio？">为什么需要 LE Audio？</a>
+            </li>
+            
+            <li>
+              <a class="h3" href="#我的手机支持_LE_Audio_吗？">我的手机支持 LE Audio 吗？</a>
+            </li>
+            
+          </ul>
+          
+        </li>
+        
+        <li>
+          <a class="h2" href="#相关属性">相关属性</a>
+          
+        </li>
+        
+        <li>
+          <a class="h2" href="#尝试连接">尝试连接</a>
+          
+        </li>
+        
+        <li>
+          <a class="h2" href="#许愿实现">许愿实现</a>
+          
+        </li>
+        
+        <li>
+          <a class="h2" href="#结论">结论</a>
+          
+        </li>
+        
+      </ul>
+    </nav>
+    
+    
+    <button id="back-to-top" aria-label="back to top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+
+    </button>
+    
+  </aside>
+  <main>
+    
+<header>
+  <nav>
+    <a id="back-link" href="https://kcocoa.github.io/posts">← Back</a>
+  </nav>
+</header>
+
+
+    <div>
+      
+      
+      
+      
+      <div id="copy-cfg" style="display: none;" data-copy-icon="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;path d=&quot;M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z&quot; fill=&quot;currentColor&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+" data-check-icon="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;path d=&quot;M10.0007 15.1709L19.1931 5.97852L20.6073 7.39273L10.0007 17.9993L3.63672 11.6354L5.05093 10.2212L10.0007 15.1709Z&quot; fill=&quot;currentColor&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+"></div>
+      
+      <article class="prose">
+        <h1>红米 Note 12 Turbo/POCO F5 如何支持 LE Audio</h1>
+        
+        <div id="post-info">
+          <div id="date">
+            <span id="publish">Oct 20, 2026</span>
+            </div>
+
+          
+          <div id="tags">
+            <a class="instant" href="https://kcocoa.github.io/tags/android/"><span>#</span>android</a><a class="instant" href="https://kcocoa.github.io/tags/leaudio/"><span>#</span>leaudio</a><a class="instant" href="https://kcocoa.github.io/tags/bluetooth/"><span>#</span>bluetooth</a><a class="instant" href="https://kcocoa.github.io/tags/qualcomm/"><span>#</span>qualcomm</a><a class="instant" href="https://kcocoa.github.io/tags/kernelsu/"><span>#</span>kernelsu</a>
+          </div>
+          
+        </div>
+
+        
+        
+
+        
+
+        <p>红米的 <a rel="noopener nofollow noreferrer external" target="_blank" href="https://www.gsmarena.com/xiaomi_redmi_note_12_turbo-12181.php">Redmi Note 12 Turbo / Xiaomi POCO F5</a> 是23年发布的搭载高通骁龙 7+gen2 的手机，商品页是不支持 LE Audio 的，不过手机硬件上似乎具备相关能力。<br />
+最近到了妄想天使的耳机，支持使用 LC3 编码。哪个<a rel="noopener nofollow noreferrer external" target="_blank" href="https://en.wikipedia.org/wiki/Little_Boy">男孩</a>不想尝试一些新奇的玩意儿呢？让我们试试LEAudio吧。</p>
+<span id="continue-reading"></span>
+<p>开源地址见 <a rel="noopener nofollow noreferrer external" target="_blank" href="https://github.com/kcocoa/marble_leaudio_fix">GitHub</a></p>
+<p>对手机的各种 hacking 全部由 AI 完成，咱也不了解 Android 底层。可能存在错误。略略略</p>
+<h2 id="成果展示">成果展示<a class="zola-anchor" href="#成果展示" aria-label="Anchor link for: 成果展示" style="visibility: hidden;"></a>
+</h2>
+<p>在双耳 LC3 连接下，可以达到最大 248kbps 的连接速率，非常稳定。<br />
+耳机播放的功能是正常的，音频没有卡顿之类的情况。<br />
+走的是软件编码，硬件 offload 有一些其他问题。</p>
+<p><img src="https://kcocoa.github.io/posts/marble-leaudio/music.webp" alt="" /></p>
+<p>不过水月雨耳机的控制功能似乎有些问题，这是耳机固件的问题，那就没法解决啦：D。</p>
+<h2 id="简单介绍">简单介绍<a class="zola-anchor" href="#简单介绍" aria-label="Anchor link for: 简单介绍" style="visibility: hidden;"></a>
+</h2>
+<h3 id="什么是蓝牙低功耗音频（LE_Audio）？">什么是蓝牙低功耗音频（LE Audio）？<a class="zola-anchor" href="#什么是蓝牙低功耗音频（LE_Audio）？" aria-label="Anchor link for: 什么是蓝牙低功耗音频（LE_Audio）？" style="visibility: hidden;"></a>
+</h3>
+<p>蓝牙低功耗音频是运行在低功耗蓝牙（BLE）的音频栈（废话）。相较于之前的传统蓝牙，能提供低延迟、低功耗、高质量的音频服务。LC3 是 LE Audio 的音频编码器之一、强制标准。<br />
+因此，如果你的手机、耳机介绍页标明了 LC3 协议，基本上就说明其支持 LE Audio 了。</p>
+<blockquote>
+<p>为什么是基本上？因为你会遇到的问题包括但不限于耳机 LC3 可能需要手动开启，耳机 LC3 需要单独连接，手机有蓝牙白名单，固件实现有问题无法使用等。</p>
+</blockquote>
+<p>参见：<a rel="noopener nofollow noreferrer external" target="_blank" href="https://www.analog.com/en/resources/design-notes/the-basics-of-bluetooth-le-audio.html">ADI 对 LE Audio 的介绍</a>, <a rel="noopener nofollow noreferrer external" target="_blank" href="https://jishuzhan.net/article/2039580101783326721">LE Audio 术语表</a></p>
+<h3 id="为什么需要_LE_Audio？">为什么需要 LE Audio？<a class="zola-anchor" href="#为什么需要_LE_Audio？" aria-label="Anchor link for: 为什么需要_LE_Audio？" style="visibility: hidden;"></a>
+</h3>
+<p><del>因为折腾就是乐趣。</del></p>
+<h3 id="我的手机支持_LE_Audio_吗？">我的手机支持 LE Audio 吗？<a class="zola-anchor" href="#我的手机支持_LE_Audio_吗？" aria-label="Anchor link for: 我的手机支持_LE_Audio_吗？" style="visibility: hidden;"></a>
+</h3>
+<p>首先要分三种情况——硬件不支持、硬件支持但是固件不支持、硬件支持且固件也支持。</p>
+<ul>
+<li>硬件不支持：建议更换手机</li>
+<li>硬件支持且可用：建议自己试试</li>
+<li>硬件支持但不可用：本文也许对你有帮助。</li>
+</ul>
+<p>怎么看硬件支持呢？一般手机支持蓝牙 5.3 就可以了。<br />
+什么是<a rel="noopener nofollow noreferrer external" target="_blank" href="https://www.bluetooth.com/bluetooth-resources/bluetooth-core-5-3-feature-enhancements/">蓝牙 5.3</a>？天哪不会吧哥们。</p>
+<p>在软件层面，需要至少 Android 13 支持 LC3 的协议。</p>
+<h2 id="相关属性">相关属性<a class="zola-anchor" href="#相关属性" aria-label="Anchor link for: 相关属性" style="visibility: hidden;"></a>
+</h2>
+<ul>
+<li>手机：Redmi Note 12 Turbo / Xiaomi POCO F5 (marble, SM7475)</li>
+<li>耳机：LE Audio 单播耳机；支持 LC3，确保你开启了 LC3 特性</li>
+<li>Root：解锁 Bootloader，且刷入 KernelSU （理论上其他管理器也可以，请你自己兼容啦）</li>
+<li>元模块：hybrid_mount，使用 VFS 模式（不能用 OverlayFS 模式，原因见后文）</li>
+<li>系统：LineageOS 24.0（Android 17）</li>
+</ul>
+<h2 id="尝试连接">尝试连接<a class="zola-anchor" href="#尝试连接" aria-label="Anchor link for: 尝试连接" style="visibility: hidden;"></a>
+</h2>
+<p>首先需要能够扫描到你的蓝牙耳机。<br />
+参照用户手册或者说明书开启你耳机的 LC3 协议。像水月雨、弱水时砂这样的小众厂商似乎很喜欢让用户下载他们的闭源软件，于是蓝牙耳机的很多功能默认是关闭的，LC3也不例外。</p>
+<p>进入蓝牙扫描界面。一般地，低功耗蓝牙会使用不同的名称用以区分，常见的是添加一个 <code>-LEA</code> 后缀。当然如果你买了一幅<a rel="noopener nofollow noreferrer external" target="_blank" href="https://electronics.sony.com/audio/headphones/headband/p/wh1000xm6-b">垃圾耳机</a>可能不会区分这两种协议导致固件开始打架。</p>
+<p>配对你的耳机。也许你会发现出现了两个重复的耳机名称，这是正常的。理论上你可以让一副耳机连接两个不同的设备！</p>
+<p>配对成功后，大概会停留在这个界面。耳机虽然已经保存了，但是无法连接，因此也不太可能有音频功能。</p>
+<p><img src="https://kcocoa.github.io/posts/marble-leaudio/lea-no-fix.webp" alt="LEA 截图" /></p>
+<h2 id="许愿实现">许愿实现<a class="zola-anchor" href="#许愿实现" aria-label="Anchor link for: 许愿实现" style="visibility: hidden;"></a>
+</h2>
+<p>博客原本打算这一部分内容让 AI 帮我完成的但是个人博客把最关键的部分交给AI了那我的价值怎么体现这实在是太坏了还是让我手动重新码一版吧。</p>
+<p>anyway, Android 系统的音频栈与我们需要做的修补大概长这样：</p>
+<p><img src="https://kcocoa.github.io/posts/marble-leaudio/le_audio_generic_stack_zh-light.svg#light" alt="音频栈" />
+<img src="https://kcocoa.github.io/posts/marble-leaudio/le_audio_generic_stack_zh.svg#dark" alt="音频栈" /></p>
+<p><img src="https://kcocoa.github.io/posts/marble-leaudio/bluetooth_audio_stack_local_zh-light.svg#light" alt="本机音频栈" />
+<img src="https://kcocoa.github.io/posts/marble-leaudio/bluetooth_audio_stack_local_zh.svg#dark" alt="本机音频栈" /></p>
+<p>用浅薄的系统调试思维不难发现我们应该逐层从上到下修改，越靠近底层越模糊不是吗？</p>
+<ol>
+<li>gank 系统属性，无论如何不要让蓝牙栈直接忽略了 LE Audio 链路。</li>
+<li>给音频策略<a rel="noopener nofollow noreferrer external" target="_blank" href="https://github.com/kcocoa/marble_leaudio_fix/blob/main/patch/patch_vendor_configs.py">修修补补</a>。还是配置文件的修改，音频栈与 BLE 通过<a href="about:blank">滚木</a>连接</li>
+</ol>
+<p>至此总算是把音频数据送给蓝牙栈了，音频栈毕竟算是新手教程，与硬件打交道才是打开古神的大门。
+由于涉及了HAL驱动，错误修改这一部分会直接导致系统崩溃<sup class="footnote-reference" id="fr-crash-1"><a href="https://kcocoa.github.io/posts/marble-leaudio/#fn-crash">[1]</a></sup>。</p>
+<ol start="3">
+<li>蓝牙栈把数据也给<a href="about:blank">滚木</a>了。CIS 通道数据包<a rel="noopener nofollow noreferrer external" target="_blank" href="https://mzh.moegirl.org.cn/File:%E5%9B%9E%E5%8E%BB%E5%90%A7%E4%BD%A0%E5%A4%AA%E8%80%81%E4%BA%86.jpg">对 HAL 来说太新了</a>，版本要求不匹配，哦豁。显然<a rel="noopener nofollow noreferrer external" target="_blank" href="https://zh.wikipedia.org/zh-cn/%E5%8D%A2%E4%BC%9F%E5%86%B0">小卢同学</a>根本没想过让这个手机支持 LE Audio。<a rel="noopener nofollow noreferrer external" target="_blank" href="https://github.com/kcocoa/marble_leaudio_fix/blob/main/patch/patch_vendor_configs.py">改个版本</a><a rel="noopener nofollow noreferrer external" target="_blank" href="https://github.com/kcocoa/marble_leaudio_fix/blob/main/patch/bluetooth_hci_shim/BluetoothHciHook.cpp">加个shim</a>顺手的事。</li>
+<li>ISO数据包类型不匹配导致蓝牙重启。HAL：“不到啊给我<a rel="noopener nofollow noreferrer external" target="_blank" href="https://baike.baidu.com/item/%E6%88%90%E5%8D%8E%E5%A4%A7%E9%81%93/59902421">干哪来了</a>，想必是系统坏了，重置吧”。为了让它服气，需要在 HAL 驱动层直接 <a rel="noopener nofollow noreferrer external" target="_blank" href="https://github.com/kcocoa/marble_leaudio_fix/blob/main/patch/patch_hal_binaries.sh">gank 二进制逻辑</a>，LLM<a rel="noopener nofollow noreferrer external" target="_blank" href="https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%9C%B0%E9%82%A3%E9%9D%9E">伟力</a>啊。</li>
+</ol>
+<p>到这一步，LE Audio 从连接建立到出声的链路已经基本打通了。可是，当真如此吗？</p>
+<ol start="5">
+<li>I ca-n he-aar You-uuu? 音频卡顿
+是的，<a rel="noopener nofollow noreferrer external" target="_blank" href="https://www.qualcomm.com/">还有高手</a>。蓝牙芯片固件有一些问题，其缓冲区过小（只有3）、数据发送时间较长，导致每秒最多只能发送 150 个包，低于耳机需要的 200 pps<sup class="footnote-reference" id="fr-package-sending-1"><a href="https://kcocoa.github.io/posts/marble-leaudio/#fn-package-sending">[2]</a></sup>。</li>
+</ol>
+<p>这个闭源非自由固件是高通签名的，蓝牙启动时传输给蓝牙芯片。一般而言擅自修改肯定会导致蓝牙芯片直接<a rel="noopener nofollow noreferrer external" target="_blank" href="https://zh.wikipedia.org/zh-cn/%E7%BD%B7%E5%B7%A5">罢工</a>，不能这样。不过还好，睾通提供了更新的固件（<code>linux-firmware/qca/hpbtfw21.tlv</code>），修复这一个问题，只要<a rel="noopener nofollow noreferrer external" target="_blank" href="https://github.com/kcocoa/marble_leaudio_fix/blob/main/scripts/fetch_upstream_firmware.sh">拉取更新</a>就好了。问题只是如何将其覆盖上去了。</p>
+<p>由于文件路径为 <code>/vendor/bt_firmware</code>，是一个单独挂载的VFAT分区，直接使用基于 OverlayFS 的元模块会导致挂载失败，因此不得不切换为 VFS 或者更老的 Magic Mount 了。</p>
+<ol start="6">
+<li>更好的音质与奇数长度帧问题。what ru singin_</li>
+</ol>
+<p>双耳默认配置是 120B 每帧，但是有更好的配置 155B 每帧。AOSP 的神必实现用的 int16 传数据，然后奇数帧就这么截·断·了？！<br />
+当然解决方案是向下取整改成向上取整。需要<a rel="noopener nofollow noreferrer external" target="_blank" href="https://github.com/kcocoa/marble_leaudio_fix/blob/main/patch/patch_bt_jni_odd_octets.py">修补系统库</a>呢。</p>
+<p>更离谱的是这个库在 APEX 里，开机后由系统挂载至 /apex，不是什么正经文件系统。只能尝试 VFS 的<a rel="noopener nofollow noreferrer external" target="_blank" href="https://github.com/kcocoa/marble_leaudio_fix/blob/main/module/post-mount.sh">重定向</a>方法了。</p>
+<h2 id="结论">结论<a class="zola-anchor" href="#结论" aria-label="Anchor link for: 结论" style="visibility: hidden;"></a>
+</h2>
+<p>总之在LLM的帮助下实现了一个老旧设备的 LE Audio 链路，虽然用到了很多 tricky 的方法，而且混杂了奇怪的耦合……</p>
+<p>总之，折腾就是乐趣～<del>虽然不是我在折腾</del></p>
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn-crash">
+<p>当然是可逆的，毕竟咱只是一个普通的模块，<a rel="noopener nofollow noreferrer external" target="_blank" href="https://kernelsu.org/zh_CN/guide/rescue-from-bootloop.html#%E5%88%B7%E5%85%A5%E6%A8%A1%E5%9D%97%E5%8F%98%E7%A0%96">你关掉它</a>不就好啦。 <a href="https://kcocoa.github.io/posts/marble-leaudio/#fr-crash-1">↩</a></p>
+</li>
+<li id="fn-package-sending">
+<p>LE Audio 一帧为 7.5ms / 10ms，因此每秒 133 / 100 帧；分体耳机左右耳是相对独立的设备，因此帧数需要乘2；一般设备不支持在一个蓝牙数据包里缝合多音频帧；得到 200 package per second. <a href="https://kcocoa.github.io/posts/marble-leaudio/#fr-package-sending-1">↩</a></p>
+</li>
+</ol>
+</section>
+
+      </article>
+
+      
+      
+
+      
+      
+    </div>
+
+    
+
+  
+  
+
+<footer>
+  <div class="left">
+    <div class="copyright">
+      © 2026- kcocoa
+      <span>|</span>
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans" rel="license noreferrer" target="_blank">CC BY-SA 4.0</a>
+      
+      <span>|</span>
+      Built with <a href="https://www.getzola.org" rel="noreferrer" target="_blank">zola</a> and <a href="https://github.com/isunjn/serene" rel="noreferrer" target="_blank">serene</a>
+      
+    </div>
+  </div>
+
+  <div class="right">
+    
+    <a id="rss-btn" href="https://kcocoa.github.io/posts/atom.xml">RSS</a>
+    
+
+    
+    
+    
+    <button id="theme-toggle" aria-label="theme switch">
+      <span class="moon-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M10 7C10 10.866 13.134 14 17 14C18.9584 14 20.729 13.1957 21.9995 11.8995C22 11.933 22 11.9665 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C12.0335 2 12.067 2 12.1005 2.00049C10.8043 3.27098 10 5.04157 10 7ZM4 12C4 16.4183 7.58172 20 12 20C15.0583 20 17.7158 18.2839 19.062 15.7621C18.3945 15.9187 17.7035 16 17 16C12.0294 16 8 11.9706 8 7C8 6.29648 8.08133 5.60547 8.2379 4.938C5.71611 6.28423 4 8.9417 4 12Z" fill="currentColor"></path></svg>
+</span>
+      <span class="sun-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z" fill="currentColor"></path></svg>
+</span>
+    </button>
+    
+  </div>
+</footer>
+
+
+
+<dialog id="rss-mask">
+  <div>
+    <a href="https://kcocoa.github.io/posts/atom.xml">https://kcocoa.github.io/posts/atom.xml</a>
+    
+    
+    <button autofocus aria-label="copy" data-link="https://kcocoa.github.io/posts/atom.xml" data-copy-icon="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;path d=&quot;M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z&quot; fill=&quot;currentColor&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+" data-check-icon="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;path d=&quot;M10.0007 15.1709L19.1931 5.97852L20.6073 7.39273L10.0007 17.9993L3.63672 11.6354L5.05093 10.2212L10.0007 15.1709Z&quot; fill=&quot;currentColor&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+" >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z" fill="currentColor"></path></svg>
+
+    </button>
+  </div>
+</dialog>
+
+
+  </main>
+</div>
+
+  
+<script src="/js/lightense.min.js"></script>
+
+
+
+  <script src="https://kcocoa.github.io/js/main.js"></script>
+</body>
+
+</html>

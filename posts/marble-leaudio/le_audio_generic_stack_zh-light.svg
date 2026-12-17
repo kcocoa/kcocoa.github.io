@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 860" role="img" data-mode="light"><style>
+@import url("https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css");
+*{box-sizing:border-box}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html,body{margin:0;padding:0}
+body{max-width:712px;margin:0 auto;padding:16px;font-family:var(--font-sans);background:var(--surface-0);color:var(--text-primary);}
+@keyframes _prismFadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+:root {
+  /* ── Surfaces ─────────────────────────────────────────────────────── */
+  --surface-0: #131312;   /* page / window background */
+  --surface-1: #1c1c1b;   /* card */
+  --surface-2: #262624;   /* raised / white-in-light */
+
+  /* ── Text ─────────────────────────────────────────────────────────── */
+  --text-primary: #e8e6df;
+  --text-secondary: #b4b2a9;
+  --text-muted: #8a8880;
+  --text-accent: #85B7EB;   /* accent = blue (CDS); clay is reserved for Claude actions */
+  --text-info: #85b7eb;
+  --text-danger: #f09595;
+  --text-success: #97c459;
+  --text-warning: #ef9f27;
+
+  /* ── Backgrounds (role tints) ─────────────────────────────────────── */
+  --bg-accent: #0C447C;
+  --bg-info: #0c447c;
+  --bg-danger: #4a1b1b;
+  --bg-success: #1f3d0a;
+  --bg-warning: #3d2a08;
+
+  /* ── Borders ──────────────────────────────────────────────────────── */
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-stronger: rgba(255, 255, 255, 0.34);
+  --border-accent: #378ADD;
+  --border-info: #85b7eb;
+  --border-danger: #f09595;
+  --border-success: #97c459;
+  --border-warning: #ef9f27;
+
+  /* ── Typography ───────────────────────────────────────────────────── */
+  /* Anthropic's families are proprietary and not bundled. They're listed
+     first so widgets match claude.ai wherever the font is installed, and
+     fall back to the host system font otherwise. Several spellings are
+     tried because install sources register different family names. */
+  --font-sans: "Anthropic Sans", anthropic-sans, anthropicSans, AnthropicSans, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-voice: "Anthropic Serif", anthropicSerif, AnthropicSerif, Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* ── Layout ───────────────────────────────────────────────────────── */
+  --radius: 8px;
+  --pad-sm: 8px;
+  --pad-md: 12px;
+  --pad-lg: 16px;
+  --pad-xl: 24px;
+  --gap-xs: 8px;
+  --gap-sm: 12px;
+  --gap-md: 16px;
+  --gap-lg: 28px;
+  --gap-xl: 40px;
+
+  /* ── Legacy aliases (older guidelines / ad-hoc widget code) ───────── */
+  --p: var(--text-primary);
+  --s: var(--text-secondary);
+  --t: var(--text-muted);
+  --bg2: var(--surface-1);
+  --b: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-muted);
+  --color-text-info: var(--text-info);
+  --color-text-danger: var(--text-danger);
+  --color-text-success: var(--text-success);
+  --color-text-warning: var(--text-warning);
+  --color-background-primary: var(--surface-2);
+  --color-background-secondary: var(--surface-1);
+  --color-background-tertiary: var(--surface-0);
+  --color-background-info: var(--bg-info);
+  --color-background-danger: var(--bg-danger);
+  --color-background-success: var(--bg-success);
+  --color-background-warning: var(--bg-warning);
+  --color-border-primary: var(--border-stronger);
+  --color-border-secondary: var(--border-strong);
+  --color-border-tertiary: var(--border);
+  --color-border-info: var(--border-info);
+  --color-border-danger: var(--border-danger);
+  --color-border-success: var(--border-success);
+  --color-border-warning: var(--border-warning);
+  --font-serif: var(--font-voice);
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+}
+
+/* Light palette — flipped when the host reports a light appearance. */
+:root[data-mode="light"] {
+  --surface-0: #f6f6f4;
+  --surface-1: #ffffff;
+  --surface-2: #ffffff;
+  --text-primary: #1f1f1d;
+  --text-secondary: #52514e;
+  --text-muted: #6d6b67;
+  --text-accent: #185FA5;
+  --text-info: #185fa5;
+  --text-danger: #a32d2d;
+  --text-success: #3b6d11;
+  --text-warning: #854f0b;
+  --bg-accent: #E6F1FB;
+  --bg-info: #e6f1fb;
+  --bg-danger: #fcebeb;
+  --bg-success: #eaf3de;
+  --bg-warning: #faeeda;
+  --border: rgba(0, 0, 0, 0.12);
+  --border-strong: rgba(0, 0, 0, 0.22);
+  --border-stronger: rgba(0, 0, 0, 0.34);
+  --border-accent: #85B7EB;
+  --border-info: #185fa5;
+  --border-danger: #a32d2d;
+  --border-success: #3b6d11;
+  --border-warning: #854f0b;
+}
+
+/* ── SVG text classes ──────────────────────────────────────────────── */
+svg .t  { font-family: var(--font-sans); font-size: 14px; fill: var(--text-primary); }
+svg .ts { font-family: var(--font-sans); font-size: 12px; fill: var(--text-secondary); }
+svg .th { font-family: var(--font-sans); font-size: 14px; font-weight: 500; fill: var(--text-primary); }
+
+/* ── Neutral box / node / connectors ───────────────────────────────── */
+svg .box { fill: var(--surface-1); stroke: var(--border-strong); }
+svg .node { cursor: pointer; }
+svg .node:hover { opacity: 0.82; }
+svg .arr { stroke: var(--text-muted); stroke-width: 1.5; fill: none; }
+svg .leader { stroke: var(--text-muted); stroke-width: 0.5; stroke-dasharray: 4 3; fill: none; }
+
+/* ── Color ramps ───────────────────────────────────────────────────────
+   Dark mode: fill = 800 stop, stroke = 400 stop, title (.th/.t) = 100,
+   subtitle (.ts) = 200. Direct-child selectors (>) as documented, plus
+   direct application on shape elements. */
+
+svg .c-purple > rect, svg .c-purple > circle, svg .c-purple > ellipse,
+svg rect.c-purple, svg circle.c-purple, svg ellipse.c-purple { fill: #3C3489; stroke: #7F77DD; stroke-width: 1; }
+svg .c-purple > .th, svg .c-purple > .t { fill: #CECBF6; }
+svg .c-purple > .ts { fill: #AFA9EC; }
+
+svg .c-teal > rect, svg .c-teal > circle, svg .c-teal > ellipse,
+svg rect.c-teal, svg circle.c-teal, svg ellipse.c-teal { fill: #085041; stroke: #1D9E75; stroke-width: 1; }
+svg .c-teal > .th, svg .c-teal > .t { fill: #9FE1CB; }
+svg .c-teal > .ts { fill: #5DCAA5; }
+
+svg .c-coral > rect, svg .c-coral > circle, svg .c-coral > ellipse,
+svg rect.c-coral, svg circle.c-coral, svg ellipse.c-coral { fill: #712B13; stroke: #D85A30; stroke-width: 1; }
+svg .c-coral > .th, svg .c-coral > .t { fill: #F5C4B3; }
+svg .c-coral > .ts { fill: #F0997B; }
+
+svg .c-pink > rect, svg .c-pink > circle, svg .c-pink > ellipse,
+svg rect.c-pink, svg circle.c-pink, svg ellipse.c-pink { fill: #72243E; stroke: #D4537E; stroke-width: 1; }
+svg .c-pink > .th, svg .c-pink > .t { fill: #F4C0D1; }
+svg .c-pink > .ts { fill: #ED93B1; }
+
+svg .c-gray > rect, svg .c-gray > circle, svg .c-gray > ellipse,
+svg rect.c-gray, svg circle.c-gray, svg ellipse.c-gray { fill: #444441; stroke: #888780; stroke-width: 1; }
+svg .c-gray > .th, svg .c-gray > .t { fill: #D3D1C7; }
+svg .c-gray > .ts { fill: #B4B2A9; }
+
+svg .c-blue > rect, svg .c-blue > circle, svg .c-blue > ellipse,
+svg rect.c-blue, svg circle.c-blue, svg ellipse.c-blue { fill: #0C447C; stroke: #378ADD; stroke-width: 1; }
+svg .c-blue > .th, svg .c-blue > .t { fill: #B5D4F4; }
+svg .c-blue > .ts { fill: #85B7EB; }
+
+svg .c-green > rect, svg .c-green > circle, svg .c-green > ellipse,
+svg rect.c-green, svg circle.c-green, svg ellipse.c-green { fill: #27500A; stroke: #639922; stroke-width: 1; }
+svg .c-green > .th, svg .c-green > .t { fill: #C0DD97; }
+svg .c-green > .ts { fill: #97C459; }
+
+svg .c-amber > rect, svg .c-amber > circle, svg .c-amber > ellipse,
+svg rect.c-amber, svg circle.c-amber, svg ellipse.c-amber { fill: #633806; stroke: #BA7517; stroke-width: 1; }
+svg .c-amber > .th, svg .c-amber > .t { fill: #FAC775; }
+svg .c-amber > .ts { fill: #EF9F27; }
+
+svg .c-red > rect, svg .c-red > circle, svg .c-red > ellipse,
+svg rect.c-red, svg circle.c-red, svg ellipse.c-red { fill: #791F1F; stroke: #E24B4A; stroke-width: 1; }
+svg .c-red > .th, svg .c-red > .t { fill: #F7C1C1; }
+svg .c-red > .ts { fill: #F09595; }
+
+/* Light ramps: fill = 50, stroke = 600, title = 800, subtitle = 600.
+   [data-mode] outranks the bare "svg" prefix above on specificity. */
+
+[data-mode="light"] .c-purple > rect, [data-mode="light"] .c-purple > circle, [data-mode="light"] .c-purple > ellipse,
+[data-mode="light"] rect.c-purple, [data-mode="light"] circle.c-purple, [data-mode="light"] ellipse.c-purple { fill: #EEEDFE; stroke: #534AB7; }
+[data-mode="light"] .c-purple > .th, [data-mode="light"] .c-purple > .t { fill: #3C3489; }
+[data-mode="light"] .c-purple > .ts { fill: #534AB7; }
+
+[data-mode="light"] .c-teal > rect, [data-mode="light"] .c-teal > circle, [data-mode="light"] .c-teal > ellipse,
+[data-mode="light"] rect.c-teal, [data-mode="light"] circle.c-teal, [data-mode="light"] ellipse.c-teal { fill: #E1F5EE; stroke: #0F6E56; }
+[data-mode="light"] .c-teal > .th, [data-mode="light"] .c-teal > .t { fill: #085041; }
+[data-mode="light"] .c-teal > .ts { fill: #0F6E56; }
+
+[data-mode="light"] .c-coral > rect, [data-mode="light"] .c-coral > circle, [data-mode="light"] .c-coral > ellipse,
+[data-mode="light"] rect.c-coral, [data-mode="light"] circle.c-coral, [data-mode="light"] ellipse.c-coral { fill: #FAECE7; stroke: #993C1D; }
+[data-mode="light"] .c-coral > .th, [data-mode="light"] .c-coral > .t { fill: #712B13; }
+[data-mode="light"] .c-coral > .ts { fill: #993C1D; }
+
+[data-mode="light"] .c-pink > rect, [data-mode="light"] .c-pink > circle, [data-mode="light"] .c-pink > ellipse,
+[data-mode="light"] rect.c-pink, [data-mode="light"] circle.c-pink, [data-mode="light"] ellipse.c-pink { fill: #FBEAF0; stroke: #993556; }
+[data-mode="light"] .c-pink > .th, [data-mode="light"] .c-pink > .t { fill: #72243E; }
+[data-mode="light"] .c-pink > .ts { fill: #993556; }
+
+[data-mode="light"] .c-gray > rect, [data-mode="light"] .c-gray > circle, [data-mode="light"] .c-gray > ellipse,
+[data-mode="light"] rect.c-gray, [data-mode="light"] circle.c-gray, [data-mode="light"] ellipse.c-gray { fill: #F1EFE8; stroke: #5F5E5A; }
+[data-mode="light"] .c-gray > .th, [data-mode="light"] .c-gray > .t { fill: #444441; }
+[data-mode="light"] .c-gray > .ts { fill: #5F5E5A; }
+
+[data-mode="light"] .c-blue > rect, [data-mode="light"] .c-blue > circle, [data-mode="light"] .c-blue > ellipse,
+[data-mode="light"] rect.c-blue, [data-mode="light"] circle.c-blue, [data-mode="light"] ellipse.c-blue { fill: #E6F1FB; stroke: #185FA5; }
+[data-mode="light"] .c-blue > .th, [data-mode="light"] .c-blue > .t { fill: #0C447C; }
+[data-mode="light"] .c-blue > .ts { fill: #185FA5; }
+
+[data-mode="light"] .c-green > rect, [data-mode="light"] .c-green > circle, [data-mode="light"] .c-green > ellipse,
+[data-mode="light"] rect.c-green, [data-mode="light"] circle.c-green, [data-mode="light"] ellipse.c-green { fill: #EAF3DE; stroke: #3B6D11; }
+[data-mode="light"] .c-green > .th, [data-mode="light"] .c-green > .t { fill: #27500A; }
+[data-mode="light"] .c-green > .ts { fill: #3B6D11; }
+
+[data-mode="light"] .c-amber > rect, [data-mode="light"] .c-amber > circle, [data-mode="light"] .c-amber > ellipse,
+[data-mode="light"] rect.c-amber, [data-mode="light"] circle.c-amber, [data-mode="light"] ellipse.c-amber { fill: #FAEEDA; stroke: #854F0B; }
+[data-mode="light"] .c-amber > .th, [data-mode="light"] .c-amber > .t { fill: #633806; }
+[data-mode="light"] .c-amber > .ts { fill: #854F0B; }
+
+[data-mode="light"] .c-red > rect, [data-mode="light"] .c-red > circle, [data-mode="light"] .c-red > ellipse,
+[data-mode="light"] rect.c-red, [data-mode="light"] circle.c-red, [data-mode="light"] ellipse.c-red { fill: #FCEBEB; stroke: #A32D2D; }
+[data-mode="light"] .c-red > .th, [data-mode="light"] .c-red > .t { fill: #791F1F; }
+[data-mode="light"] .c-red > .ts { fill: #A32D2D; }
+
+/* ── Pre-styled form elements ──────────────────────────────────────── */
+button {
+  background: transparent;
+  border: 0.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  padding: 6px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+button:hover { background: var(--surface-1); }
+button:active { transform: scale(0.98); }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--border-strong);
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  cursor: pointer;
+}
+
+input[type="text"], input[type="number"], input[type="date"], textarea, select {
+  height: 36px;
+  background: var(--surface-2);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  padding: 0 10px;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  outline: none;
+}
+input[type="text"]:hover, input[type="number"]:hover, input[type="date"]:hover, textarea:hover, select:hover {
+  border-color: var(--border-strong);
+}
+input[type="text"]:focus, input[type="number"]:focus, input[type="date"]:focus, textarea:focus, select:focus {
+  border-color: var(--border-stronger);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+
+/* -- Mermaid (erDiagram / classDiagram): the guidelines promise host CSS
+   that re-styles mermaid's output to the design system. Mermaid paints with
+   fill/stroke attributes plus its own #id-scoped rules, hence !important. */
+:is(svg.erDiagram, svg.classDiagram) { display: block; margin: 0 auto; }
+:is(svg.erDiagram, svg.classDiagram) .outer-path > rect,
+:is(svg.erDiagram, svg.classDiagram) .node rect { fill: var(--surface-1) !important; stroke: none !important; }
+:is(svg.erDiagram, svg.classDiagram) .outer-path > path { stroke: var(--border-stronger) !important; stroke-width: 0.5px !important; }
+svg.erDiagram .row-rect-odd > path:first-child { fill: var(--surface-2) !important; }
+svg.erDiagram .row-rect-even > path:first-child { fill: var(--surface-1) !important; }
+:is(svg.erDiagram, svg.classDiagram) .divider path { stroke: var(--border) !important; }
+/* Colors only: mermaid measured text in the init block's font, so changing
+   font-family here would clip labels. */
+:is(svg.erDiagram, svg.classDiagram) .label, :is(svg.erDiagram, svg.classDiagram) .nodeLabel { color: var(--text-primary) !important; }
+svg.erDiagram .label.name .nodeLabel { font-weight: 500; }
+svg.erDiagram :is(.attribute-type, .attribute-keys, .attribute-comment) .nodeLabel { color: var(--text-secondary) !important; }
+:is(svg.erDiagram, svg.classDiagram) .relationshipLine { stroke: var(--text-muted) !important; }
+:is(svg.erDiagram, svg.classDiagram) .marker { stroke: var(--text-muted) !important; }
+:is(svg.erDiagram, svg.classDiagram) .marker circle { fill: var(--surface-0) !important; }
+:is(svg.erDiagram, svg.classDiagram) :is(.edgeLabel, .labelBkg) { background-color: var(--surface-0) !important; color: var(--text-secondary) !important; }
+:is(svg.erDiagram, svg.classDiagram) .edgeLabel rect { fill: var(--surface-0) !important; }
+
+/* -- Elicitation forms (locked chrome; wiring in runtime/features/elicit.ts) -- */
+.elicit { background: var(--surface-2); border: 0.5px solid var(--border); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); overflow: hidden; }
+.elicit-header { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 0.5px solid var(--border); font-size: 14px; font-weight: 500; color: var(--text-primary); }
+.elicit-header svg { width: 18px; height: 18px; color: var(--text-secondary); flex: 0 0 18px; }
+.elicit-body { padding: 16px; display: flex; flex-direction: column; gap: 20px; }
+.elicit-group { display: flex; flex-direction: column; gap: 8px; }
+.elicit-question { font-size: 14px; color: var(--text-primary); }
+.elicit-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.elicit-pill { border: 0.5px solid var(--border-strong); border-radius: 999px; padding: 6px 14px; background: var(--surface-2); color: var(--text-primary); font-size: 13px; transition: border-color .12s ease, background .12s ease; }
+.elicit-pill:hover { background: var(--surface-2); border-color: var(--border-stronger); }
+.elicit-pill[data-accent="warning"] { border-color: var(--border-warning); }
+.elicit-pill[data-accent="danger"] { border-color: var(--border-danger); }
+.elicit-pill[data-accent="success"] { border-color: var(--border-success); }
+.elicit-pill[aria-pressed="true"] { background: var(--bg-info); border-color: var(--border-info); color: var(--text-primary); }
+.elicit-other, .elicit-date { width: 100%; max-width: 320px; }
+.elicit-textarea { width: 100%; min-height: 72px; height: auto; padding: 8px 10px; resize: vertical; line-height: 1.5; }
+.elicit-files { display: flex; flex-wrap: wrap; gap: 8px; }
+.elicit-dropzone { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 0.5px dashed var(--border-stronger); border-radius: var(--radius); color: var(--text-secondary); font-size: 13px; cursor: pointer; }
+.elicit-dropzone svg { width: 18px; height: 18px; }
+.elicit-dropzone input[type="file"] { display: none; }
+.elicit-file { width: 120px; height: 120px; border: 0.5px solid var(--border); border-radius: 12px; background: var(--surface-1); padding: 10px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 12px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.elicit-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 0.5px solid var(--border); }
+.elicit-submit { background: var(--text-primary); color: var(--surface-0); border-color: transparent; }
+.elicit-submit:hover { background: var(--text-secondary); }
+</style>
+<title>Android LE Audio 通用全栈结构</title>
+<desc>从应用、audioserver 和蓝牙模块，经 Audio HAL、HCI HAL、内核驱动，到蓝牙控制器固件与硬件和耳机。左侧是软件编码路径，右侧是经 ADSP 的 offload 路径，两条路径在控制器汇合。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+<g class="c-teal"><rect x="40" y="40" width="600" height="48" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="56" text-anchor="middle" dominant-baseline="central">应用</text>
+<text class="ts" x="340" y="74" text-anchor="middle" dominant-baseline="central">AudioTrack、AAudio、MediaPlayer</text></g>
+<line x1="245" y1="88" x2="245" y2="110" class="arr" marker-end="url(#arrow)"/>
+<line x1="555" y1="88" x2="555" y2="110" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="box" x="40" y="112" width="410" height="96" rx="12" fill="none" stroke-width="0.5" stroke-dasharray="4 4"/>
+<text class="th" x="56" y="132" dominant-baseline="central">audioserver 进程（AOSP）</text>
+<g class="c-teal"><rect x="52" y="150" width="186" height="48" rx="8" stroke-width="0.5"/>
+<text class="th" x="145" y="166" text-anchor="middle" dominant-baseline="central">AudioPolicy</text>
+<text class="ts" x="145" y="184" text-anchor="middle" dominant-baseline="central">路由决策</text></g>
+<g class="c-teal"><rect x="248" y="150" width="186" height="48" rx="8" stroke-width="0.5"/>
+<text class="th" x="341" y="166" text-anchor="middle" dominant-baseline="central">AudioFlinger</text>
+<text class="ts" x="341" y="184" text-anchor="middle" dominant-baseline="central">混音，普通或 offload 线程</text></g>
+
+<rect class="box" x="470" y="112" width="170" height="96" rx="12" fill="none" stroke-width="0.5" stroke-dasharray="4 4"/>
+<text class="th" x="486" y="132" dominant-baseline="central">system_server</text>
+<g class="c-teal"><rect x="482" y="150" width="146" height="48" rx="8" stroke-width="0.5"/>
+<text class="th" x="555" y="166" text-anchor="middle" dominant-baseline="central">AudioService</text>
+<text class="ts" x="555" y="184" text-anchor="middle" dominant-baseline="central">路由、设备状态</text></g>
+
+<line x1="341" y1="208" x2="341" y2="234" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="353" y="221" dominant-baseline="central">PCM</text>
+
+<g class="c-teal"><rect x="40" y="236" width="410" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="245" y="255" text-anchor="middle" dominant-baseline="central">Audio HAL</text>
+<text class="ts" x="245" y="274" text-anchor="middle" dominant-baseline="central">蓝牙模块；offload 时走厂商模块</text></g>
+
+<line x1="452" y1="272" x2="480" y2="272" class="arr" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+
+<line x1="245" y1="292" x2="245" y2="356" class="arr" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text class="ts" x="257" y="306" dominant-baseline="central">AIDL 会话控制</text>
+<line x1="377" y1="292" x2="377" y2="356" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="389" y="306" dominant-baseline="central">PCM（FMQ）</text>
+
+<rect class="box" x="40" y="320" width="410" height="98" rx="12" fill="none" stroke-width="0.5" stroke-dasharray="4 4"/>
+<text class="th" x="56" y="340" dominant-baseline="central">蓝牙模块（com.android.bt）</text>
+<g class="c-teal"><rect x="52" y="358" width="122" height="48" rx="8" stroke-width="0.5"/>
+<text class="th" x="113" y="374" text-anchor="middle" dominant-baseline="central">Java 服务</text>
+<text class="ts" x="113" y="392" text-anchor="middle" dominant-baseline="central">LeAudioService</text></g>
+<g class="c-teal"><rect x="184" y="358" width="122" height="48" rx="8" stroke-width="0.5"/>
+<text class="th" x="245" y="374" text-anchor="middle" dominant-baseline="central">GAF 状态机</text>
+<text class="ts" x="245" y="392" text-anchor="middle" dominant-baseline="central">ASCS、PACS、CAP</text></g>
+<g class="c-teal"><rect x="316" y="358" width="122" height="48" rx="8" stroke-width="0.5"/>
+<text class="th" x="377" y="374" text-anchor="middle" dominant-baseline="central">ISO Manager</text>
+<text class="ts" x="377" y="392" text-anchor="middle" dominant-baseline="central">CIG、CIS、LC3 编码</text></g>
+
+<line x1="377" y1="418" x2="377" y2="444" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="365" y="431" text-anchor="end" dominant-baseline="central">HCI 命令、ISO 包</text>
+<g class="c-teal"><rect x="40" y="446" width="410" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="245" y="465" text-anchor="middle" dominant-baseline="central">HCI HAL</text>
+<text class="ts" x="245" y="484" text-anchor="middle" dominant-baseline="central">HIDL 或 AIDL，厂商实现，转发 HCI 与 ISO</text></g>
+
+<line x1="245" y1="502" x2="245" y2="528" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="257" y="515" dominant-baseline="central">H4 数据包</text>
+<g class="c-teal"><rect x="40" y="530" width="410" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="245" y="549" text-anchor="middle" dominant-baseline="central">传输驱动</text>
+<text class="ts" x="245" y="568" text-anchor="middle" dominant-baseline="central">内核：UART H4/H5、PCIe、IPC</text></g>
+
+<line x1="245" y1="586" x2="245" y2="612" class="arr" marker-end="url(#arrow)"/>
+
+<rect class="box" x="40" y="614" width="410" height="96" rx="12" fill="none" stroke-width="0.5" stroke-dasharray="4 4"/>
+<text class="th" x="56" y="634" dominant-baseline="central">蓝牙控制器</text>
+<g class="c-coral"><rect x="52" y="650" width="190" height="48" rx="8" stroke-width="0.5"/>
+<text class="th" x="147" y="666" text-anchor="middle" dominant-baseline="central">控制器固件</text>
+<text class="ts" x="147" y="684" text-anchor="middle" dominant-baseline="central">ISOAL、LL 等时调度</text></g>
+<g class="c-purple"><rect x="250" y="650" width="188" height="48" rx="8" stroke-width="0.5"/>
+<text class="th" x="344" y="666" text-anchor="middle" dominant-baseline="central">控制器硬件</text>
+<text class="ts" x="344" y="684" text-anchor="middle" dominant-baseline="central">基带、射频、BT 时钟</text></g>
+
+<line x1="245" y1="710" x2="245" y2="736" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="257" y="723" dominant-baseline="central">2.4 GHz 空口</text>
+<g class="c-purple"><rect x="40" y="738" width="410" height="48" rx="8" stroke-width="0.5"/>
+<text class="th" x="245" y="754" text-anchor="middle" dominant-baseline="central">LE Audio 耳机</text>
+<text class="ts" x="245" y="772" text-anchor="middle" dominant-baseline="central">接收并解码 LC3</text></g>
+
+<rect class="box" x="470" y="236" width="170" height="254" rx="12" fill="none" stroke-width="0.5" stroke-dasharray="4 4"/>
+<text class="th" x="486" y="252" dominant-baseline="central">Offload 通路</text>
+<g class="c-teal"><rect x="482" y="266" width="146" height="48" rx="8" stroke-width="0.5"/>
+<text class="th" x="555" y="282" text-anchor="middle" dominant-baseline="central">厂商音频库</text>
+<text class="ts" x="555" y="300" text-anchor="middle" dominant-baseline="central">如高通 PAL</text></g>
+<line x1="555" y1="314" x2="555" y2="344" class="arr" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<g class="c-teal"><rect x="482" y="346" width="146" height="48" rx="8" stroke-width="0.5"/>
+<text class="th" x="555" y="362" text-anchor="middle" dominant-baseline="central">内核音频驱动</text>
+<text class="ts" x="555" y="380" text-anchor="middle" dominant-baseline="central">ALSA/ASoC、IPC</text></g>
+<line x1="555" y1="394" x2="555" y2="424" class="arr" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<g class="c-coral"><rect x="482" y="426" width="146" height="48" rx="8" stroke-width="0.5"/>
+<text class="th" x="555" y="442" text-anchor="middle" dominant-baseline="central">ADSP 固件</text>
+<text class="ts" x="555" y="460" text-anchor="middle" dominant-baseline="central">LC3 硬件编解码</text></g>
+
+<path d="M555 490 V674 H452" class="arr" fill="none" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<text class="ts" x="567" y="582" dominant-baseline="central">厂商自定义通路</text>
+
+<rect class="c-teal" x="40" y="808" width="16" height="16" rx="3" stroke-width="0.5"/>
+<text class="ts" x="64" y="816" dominant-baseline="central">软件</text>
+<rect class="c-coral" x="120" y="808" width="16" height="16" rx="3" stroke-width="0.5"/>
+<text class="ts" x="144" y="816" dominant-baseline="central">固件</text>
+<rect class="c-purple" x="200" y="808" width="16" height="16" rx="3" stroke-width="0.5"/>
+<text class="ts" x="224" y="816" dominant-baseline="central">硬件</text>
+<line x1="40" y1="840" x2="66" y2="840" class="arr"/>
+<text class="ts" x="74" y="840" dominant-baseline="central">软件编码：Data_Path_ID = 0，经 HCI</text>
+<line x1="350" y1="840" x2="376" y2="840" class="arr" stroke-dasharray="4 4"/>
+<text class="ts" x="384" y="840" dominant-baseline="central">offload：厂商自定义 Data_Path_ID</text>
+</svg>
